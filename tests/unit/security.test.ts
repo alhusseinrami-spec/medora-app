@@ -75,7 +75,7 @@ describe("roles", () => {
 });
 
 describe("Sign-in gate", () => {
-  it("lets anyone load the Oxinab product photos the shop shows, and nothing else in that folder", async () => {
+  it("lets anyone load the Home Care & Rehab product photos the shop shows, and nothing else in that folder", async () => {
     const { NextRequest } = await import("next/server");
     const { proxy } = await import("@/proxy");
     const go = (p: string) => proxy(new NextRequest("https://medora.test" + p));

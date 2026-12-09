@@ -50,9 +50,9 @@ After that, products and prices are edited on the site itself: an Owner or Manag
 
 Only the phone's push address is stored, no name or number. The sending keys (VAPID) are made automatically the first time and kept in the database with the private key encrypted by `APP_ENCRYPTION_KEY`. To use your own, set `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` (and optionally `VAPID_SUBJECT`, a `mailto:` or `https:` contact). Changing the keys later means every customer has to turn notifications on again.
 
-## Shop offers and the Oxinab products
+## Shop offers and the Home Care & Rehab products
 
-The shop page can carry the same offers as the Oxinab app, set per product in the shop's ⚙ Admin (Edit an item):
+The shop page can carry offers, set per product in the shop's ⚙ Admin (Edit an item):
 
 | Offer | What the customer sees |
 |---|---|
@@ -60,14 +60,14 @@ The shop page can carry the same offers as the Oxinab app, set per product in th
 | Buy X, get Y free | A "🎁 Buy 5, get 2 free" badge; in the cart, the free units as soon as the quantity reaches X |
 | Both, customer picks one | "25% off" or "🎁 5+2 free" buttons in the cart; free goods are charged at the public price |
 
-The **Oxinab products** category shows its prices even while prices are hidden on the rest of the shop (the category's `sp` flag). Its codes are `OX-` plus the Oxinab code, and the Oxinab code is still searchable. Photos live in `public/ox/`. When the order is sent, the saved order keeps the price the customer saw and puts free goods on their own line, marked free; the pro forma prints them as "Free" and needs no price for them. Order again leaves free lines out, because the offer adds them back.
+The **Home Care & Rehab** category (الرعاية المنزلية والتأهيل) shows its prices even while prices are hidden on the rest of the shop (the category's `sp` flag). Its codes are `OX-` plus the supplier's code, and the supplier's code is still searchable. Photos live in `public/ox/`; the supplier's logo was removed from them. The supplier's name must not appear anywhere customers can see it. When the order is sent, the saved order keeps the price the customer saw and puts free goods on their own line, marked free; the pro forma prints them as "Free" and needs no price for them. Order again leaves free lines out, because the offer adds them back.
 
 ## "I am a …" profession sort (shop customers)
 
 Above the product list the shop asks **I am [choose your profession…]**: pharmacist, hospital / medical center, general practitioner, pediatrician, neurologist, orthopedic doctor, physiotherapist, nurse, surgeon, anesthesiologist / ICU, emergency / ambulance, gynecologist, urologist, pulmonologist, dentist, laboratory technician, beauty center, dietitian, or someone caring for a patient at home. The products that profession uses most come first under **Most used by …**, then **Other products** in the usual order. Nothing is hidden.
 
-- With no profession chosen the shop looks exactly as before, Oxinab products first.
-- Items that match equally well keep the usual order, so Oxinab products still lead each level and lead Other products.
+- With no profession chosen the shop looks exactly as before, Home Care & Rehab products first.
+- Items that match equally well keep the usual order, so Home Care & Rehab products still lead each level and lead Other products.
 - It works with search and with each category chip, in English and Arabic, and the phone remembers the choice.
 - Matching uses each product's English name, description and category (keywords in `public/shop-profession.js`), so new products sort themselves. Like My orders, it is added to every shop page the site serves, so it survives uploading a new shop file.
 
