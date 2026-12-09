@@ -1,9 +1,9 @@
 /* Medora Care shop: "I am a …" smart sort. Added to the shop page by the server, whatever index.html is uploaded.
    The customer picks their profession (pharmacist, pediatrician, neurologist, …) and the products that
    profession uses most come first; everything else still follows, in the usual order.
-   - With no profession chosen the shop is exactly as before (Oxinab products first on the front page).
+   - With no profession chosen the shop is exactly as before (Home Care & Rehab products first on the front page).
    - With one chosen, the best matches come first. Among items that match equally well the usual order is
-     kept, so Oxinab products still lead each level, and they are still the first of "Other products".
+     kept, so Home Care & Rehab products still lead each level, and they are still the first of "Other products".
    - The choice is remembered on this phone (medora_prof) and works in English and Arabic.
    Matching reads each product's English name, description and category, so new products sort themselves. */
 (function () {
@@ -154,7 +154,7 @@
       if (sc > 0) SCORE.set(p, sc);
     });
   }
-  // Higher score first; equal scores keep the shop's own order (Oxinab first). The shop draws from P in order.
+  // Higher score first; equal scores keep the shop's own order (Home Care & Rehab first). The shop draws from P in order.
   function apply() {
     var sorted = ORIG.slice();
     if (prof) sorted.sort(function (a, b) { return (SCORE.get(b) || 0) - (SCORE.get(a) || 0) || POS.get(a) - POS.get(b); });
