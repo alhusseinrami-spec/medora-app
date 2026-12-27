@@ -36,6 +36,28 @@
     follow: ["Follow my order", "تابع طلبي"],
     reopen: ["WhatsApp didn't open? Tap here", "لم يُفتح واتساب؟ اضغط هنا"],
     done: ["Done", "تم"],
+    checkout: ["Continue to delivery", "متابعة إلى التوصيل"],
+    coTitle: ["Delivery and payment", "التوصيل والدفع"],
+    addr: ["Deliver to", "التوصيل إلى"],
+    addrPh: ["Pharmacy or clinic name, area, street, building", "اسم الصيدلية أو العيادة، المنطقة، الشارع، المبنى"],
+    needAddr: ["Enter where we should deliver.", "أدخل عنوان التوصيل."],
+    when: ["Delivery", "التوصيل"],
+    asap: ["As soon as possible", "في أقرب وقت ممكن"],
+    asapS: ["We confirm the time by phone", "نؤكد الموعد هاتفياً"],
+    sched: ["Schedule", "تحديد موعد"],
+    schedS: ["Pick a day", "اختر يوماً"],
+    needDay: ["Pick a delivery day.", "اختر يوم التوصيل."],
+    pay: ["Payment", "الدفع"],
+    cod: ["Cash on Delivery", "الدفع عند الاستلام"],
+    codS: ["Pay when the order arrives", "ادفع عند وصول الطلب"],
+    whish: ["Whish Money", "ويش موني"],
+    whishS: ["To 03 928 784", "إلى 03 928 784"],
+    items: ["Items", "عدد القطع"],
+    back: ["Back to your order", "العودة إلى طلبك"],
+    mAddr: ["Deliver to: ", "التوصيل إلى: "],
+    mAsap: ["Delivery: as soon as possible", "التوصيل: في أقرب وقت ممكن"],
+    mDay: ["Delivery day: ", "يوم التوصيل: "],
+    mPay: ["Payment: ", "الدفع: "],
   };
   var t = function (k) { return (T[k] || [k, k])[ar() ? 1 : 0]; };
   var SPRING = "cubic-bezier(.22,1.2,.36,1)", OUT = "cubic-bezier(.22,1,.36,1)";
@@ -83,6 +105,25 @@
     ".mm-sh .mm-st b{min-width:34px;text-align:center;font-size:17px;display:inline-block}",
     ".mm-sh .mm-go{flex:1;height:52px;border:0;border-radius:99px;background:var(--c,#1b9aaa);color:#fff;font:inherit;font-weight:600;font-size:16px;box-shadow:0 6px 18px color-mix(in srgb,var(--c,#1b9aaa) 40%,transparent)}",
     ".mm-sh .mm-go.rm{background:#c2473b;box-shadow:none}",
+    /* Delivery and payment */
+    ".mm-co .mm-bd{gap:14px;padding-top:6px}.mm-co h3{font-size:19px;padding-inline-end:44px}",
+    ".mm-co .mm-l{font-size:13px;font-weight:600;color:var(--mu,#5d7b80);margin:0 0 6px}",
+    ".mm-co textarea,.mm-co input[type=date]{width:100%;box-sizing:border-box;border:1.5px solid var(--bd,#dbe7e9);border-radius:14px;padding:12px 14px;font:inherit;font-size:15px;background:var(--card,#fff);color:var(--tx,#12363b)}",
+    ".mm-co textarea{min-height:64px;resize:vertical}.mm-co textarea:focus,.mm-co input:focus{outline:none;border-color:var(--pr,#1b9aaa)}",
+    ".mm-co .mm-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}",
+    ".mm-co .mm-op{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;border:1.5px solid var(--bd,#dbe7e9);border-radius:16px;padding:12px 14px;background:var(--card,#fff);color:var(--tx,#12363b);font:inherit;transition:background .25s,color .25s,border-color .25s,transform .15s}",
+    ".mm-co .mm-op b{font-size:14.5px}.mm-co .mm-op small{font-size:12px;opacity:.75}.mm-co .mm-op:active{transform:scale(.97)}",
+    ".mm-co .mm-two .mm-op.on{background:var(--prd,#0f5f66);border-color:var(--prd,#0f5f66);color:#fff}",
+    ".mm-co .mm-pays{display:flex;flex-direction:column;gap:8px}.mm-co .mm-pays .mm-op{flex-direction:row;align-items:center;gap:12px;width:100%}",
+    ".mm-co .mm-pays .mm-op i{width:22px;height:22px;border-radius:50%;border:2px solid var(--bd,#dbe7e9);flex:none;display:grid;place-items:center;transition:border-color .2s}",
+    ".mm-co .mm-pays .mm-op.on{border-color:var(--pr,#1b9aaa)}.mm-co .mm-pays .mm-op.on i{border-color:var(--pr,#1b9aaa)}",
+    ".mm-co .mm-pays .mm-op.on i:after{content:'';width:12px;height:12px;border-radius:50%;background:var(--pr,#1b9aaa)}",
+    ".mm-co .mm-pays .mm-op span{display:flex;flex-direction:column}",
+    ".mm-co .mm-sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--bd,#dbe7e9);padding-top:12px;font-weight:600}.mm-co .mm-sum b{font-size:20px}",
+    ".mm-co .mm-err{color:#c2473b;font-size:13px;margin:6px 0 0;min-height:0}",
+    ".mm-co .mm-sw{margin:4px 20px 0}.mm-co .mm-bk{display:block;margin:12px auto 0;border:0;background:none;color:var(--mu,#5d7b80);font:inherit;font-size:14px}",
+    ".mm-cob{display:block;width:100%;height:54px;border:0;border-radius:99px;background:var(--prd,#0f5f66);color:#fff;font:inherit;font-weight:600;font-size:16px;box-shadow:0 6px 18px color-mix(in srgb,var(--prd,#0f5f66) 35%,transparent)}",
+    ".mm-cob:disabled{opacity:.45;box-shadow:none}",
     /* Celebration */
     ".mm-ok{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(6,28,31,.55)}",
     ".mm-ok .mm-cd{position:relative;width:min(360px,100%);background:var(--card,#fff);color:var(--tx,#12363b);border-radius:24px;padding:26px 22px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}",
@@ -342,13 +383,20 @@
   sw.setAttribute("role", "button");
   sw.tabIndex = 0;
   sw.innerHTML = "<div class='mm-fill'></div><div class='mm-lb'><span></span></div><div class='mm-kn'>" + ARROW + "</div>";
-  wa.parentNode.insertBefore(sw, wa.nextSibling);
+  var cob = document.createElement("button");
+  cob.type = "button"; cob.className = "mm-cob";
+  wa.parentNode.insertBefore(cob, wa.nextSibling);
+  cob.onclick = function () { openCheckout(); };
   // The original link stays for screen readers and for the shop's own scripts; it is just not drawn.
   wa.classList.add("mm-sr");
   wa.tabIndex = -1;
   var kn = sw.querySelector(".mm-kn"), fill = sw.querySelector(".mm-fill"), lb = sw.querySelector(".mm-lb span"), lbBox = sw.querySelector(".mm-lb");
-  function label() { lb.textContent = sw.classList.contains("done") ? t("sending") : t("slide"); sw.setAttribute("aria-label", wa.textContent.trim() || t("slide")); }
-  function syncOff() { sw.classList.toggle("off", wa.classList.contains("off")); sw.setAttribute("aria-disabled", wa.classList.contains("off") ? "true" : "false"); }
+  function label() { lb.textContent = sw.classList.contains("done") ? t("sending") : t("slide"); sw.setAttribute("aria-label", wa.textContent.trim() || t("slide")); cob.textContent = t("checkout"); }
+  function syncOff() {
+    var off = wa.classList.contains("off");
+    sw.classList.toggle("off", off); sw.setAttribute("aria-disabled", off ? "true" : "false"); cob.disabled = off;
+    if (off && coSheet) closeCheckout(); // the order was emptied
+  }
   label(); syncOff();
   new MutationObserver(syncOff).observe(wa, { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(label).observe(wa, { childList: true, characterData: true, subtree: true });
@@ -379,6 +427,9 @@
     })(t0);
   }
   function send() {
+    if (!checkReady()) return reset(true);
+    applyDelivery();
+    armed = true;
     sw.classList.add("done");
     kn.innerHTML = CHECK;
     label();
@@ -420,9 +471,131 @@
   sw.addEventListener("click", function (e) { if (e.target === sw || e.target.closest(".mm-lb")) hint(); });
   sw.addEventListener("keydown", function (e) {
     if ((e.key === "Enter" || e.key === " ") && !sw.classList.contains("off") && !sw.classList.contains("done")) {
-      e.preventDefault(); setX(travel()); send();
+      e.preventDefault(); if (checkReady()) { setX(travel()); send(); }
     }
   });
+
+  // ---- Delivery and payment, before the slide ----
+  var CO = "medora_co", co = (function () { try { return JSON.parse(localStorage.getItem(CO) || "{}") || {}; } catch { return {}; } })();
+  if (co.pay !== "whish") co.pay = "cod";
+  co.mode = co.mode === "day" ? "day" : "asap";
+  co.day = ""; // a day is picked each time
+  function keep() { try { localStorage.setItem(CO, JSON.stringify({ addr: co.addr || "", pay: co.pay, mode: co.mode })); } catch { /* storage blocked */ } }
+  var armed = false, coSheet = null, coOv = null;
+  function tomorrow() {
+    var d = new Date(Date.now() + 864e5);
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Beirut" }).format(d); } catch { return d.toISOString().slice(0, 10); }
+  }
+  function dayText(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); if (!m) return v;
+    var d = new Date(+m[1], +m[2] - 1, +m[3], 12);
+    try { return d.toLocaleDateString(ar() ? "ar-LB" : "en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }); } catch { return v; }
+  }
+  // The customer's choices go into the WhatsApp message, in place of the shop's general payment line.
+  function applyDelivery() {
+    var mm = /^([^?]*)\?text=([^&#]*)(.*)$/.exec(wa.href || "");
+    if (!mm) return;
+    var text = ""; try { text = decodeURIComponent(mm[2]); } catch { return; }
+    var lines = [t("mAddr") + String(co.addr || "").replace(/\s*\n+\s*/g, ", ").trim(), co.mode === "day" ? t("mDay") + dayText(co.day) : t("mAsap"), t("mPay") + (co.pay === "whish" ? t("whish") : t("cod"))];
+    // A second try (after the name form, say) starts from the shop's own message again.
+    text = text.replace(/\n\n(?:Order no\.: |رقم الطلب: )MC-[A-Z0-9]{6}$/, "")
+      .replace(/\n(?:Deliver to: |Delivery: |Delivery day: |التوصيل إلى: |التوصيل: |يوم التوصيل: )[^\n]*/g, "");
+    var re = /\n(?:Payment: |الدفع: )[^\n]*$/;
+    text = re.test(text) ? text.replace(re, "\n" + lines.join("\n")) : text + "\n" + lines.join("\n");
+    wa.href = mm[1] + "?text=" + encodeURIComponent(text) + mm[3];
+  }
+  function checkReady() {
+    if (!coSheet) { openCheckout(); return false; }
+    var err = coSheet.querySelector(".mm-err"), f = null;
+    if (String(co.addr || "").trim().length < 4) { err.textContent = t("needAddr"); f = coSheet.querySelector("textarea"); }
+    else if (co.mode === "day" && !co.day) { err.textContent = t("needDay"); f = coSheet.querySelector("input[type=date]"); }
+    if (!f) { err.textContent = ""; return true; }
+    anim(f, [{ transform: "none" }, { transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "translateX(-4px)" }, { transform: "none" }], { duration: 360 });
+    try { f.focus({ preventScroll: false }); } catch { f.focus(); }
+    return false;
+  }
+  function openCheckout() {
+    if (coSheet || wa.classList.contains("off")) return;
+    var ov = document.createElement("div"); ov.className = "mm-ov";
+    var sh = document.createElement("div"); sh.className = "mm-sh mm-co"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true");
+    sh.dir = rtl() ? "rtl" : "ltr";
+    sh.innerHTML = "<div class='mm-hd'><i></i></div><button class='mm-x' type='button'>✕</button><div class='mm-bd'><h3></h3>" +
+      "<div><p class='mm-l' id='mm-la'></p><textarea aria-labelledby='mm-la' maxlength='300' autocomplete='street-address'></textarea></div>" +
+      "<div><p class='mm-l'></p><div class='mm-two'><button type='button' class='mm-op' data-m='asap'><b></b><small></small></button><button type='button' class='mm-op' data-m='day'><b></b><small></small></button></div>" +
+      "<input type='date' style='margin-top:10px' hidden></div>" +
+      "<div><p class='mm-l'></p><div class='mm-pays'><button type='button' class='mm-op' data-p='cod'><i></i><span><b></b><small></small></span></button><button type='button' class='mm-op' data-p='whish'><i></i><span><b></b><small></small></span></button></div></div>" +
+      "<div class='mm-sum'><span class='mm-q'></span><b dir='ltr'></b></div><p class='mm-err' role='alert'></p></div>" +
+      "<button type='button' class='mm-sr mm-srs'></button><button type='button' class='mm-bk'></button>";
+    var q = function (sel) { return sh.querySelector(sel); }, qa = function (sel) { return sh.querySelectorAll(sel); };
+    q("h3").textContent = t("coTitle");
+    var ls = qa(".mm-l"); ls[0].textContent = t("addr"); ls[1].textContent = t("when"); ls[2].textContent = t("pay");
+    var ta = q("textarea"); ta.placeholder = t("addrPh"); ta.value = co.addr || "";
+    var ops = qa(".mm-two .mm-op");
+    ops[0].querySelector("b").textContent = t("asap"); ops[0].querySelector("small").textContent = t("asapS");
+    ops[1].querySelector("b").textContent = t("sched"); ops[1].querySelector("small").textContent = t("schedS");
+    var pays = qa(".mm-pays .mm-op");
+    pays[0].querySelector("b").textContent = t("cod"); pays[0].querySelector("small").textContent = t("codS");
+    pays[1].querySelector("b").textContent = t("whish"); pays[1].querySelector("small").textContent = t("whishS");
+    var di = q("input[type=date]"); di.min = tomorrow(); di.value = co.day || ""; di.setAttribute("aria-label", t("schedS"));
+    // The total and item count as the order drawer shows them.
+    var tl = total && total.firstElementChild, tv = total && total.lastElementChild;
+    q(".mm-q").textContent = (tl ? tl.textContent : t("items")) + (count ? " · " + t("items") + " " + count.textContent : "");
+    q(".mm-sum b").textContent = tv ? tv.textContent : "";
+    var srs = q(".mm-srs"); srs.textContent = wa.textContent.trim();
+    srs.onclick = function () { if (checkReady()) { setX(travel()); send(); } };
+    q(".mm-bk").textContent = t("back");
+    q(".mm-x").setAttribute("aria-label", t("close"));
+    function paint(which) {
+      ops[0].classList.toggle("on", co.mode === "asap"); ops[1].classList.toggle("on", co.mode === "day");
+      ops[0].setAttribute("aria-pressed", String(co.mode === "asap")); ops[1].setAttribute("aria-pressed", String(co.mode === "day"));
+      pays[0].classList.toggle("on", co.pay === "cod"); pays[1].classList.toggle("on", co.pay === "whish");
+      pays[0].setAttribute("aria-pressed", String(co.pay === "cod")); pays[1].setAttribute("aria-pressed", String(co.pay === "whish"));
+      var showDay = co.mode === "day";
+      if (showDay && di.hidden) { di.hidden = false; anim(di, [{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: OUT }); }
+      else if (!showDay) di.hidden = true;
+      if (which) pop(which);
+    }
+    paint();
+    ta.oninput = function () { co.addr = ta.value; keep(); q(".mm-err").textContent = ""; };
+    di.onchange = di.oninput = function () { co.day = di.value; q(".mm-err").textContent = ""; };
+    ops[0].onclick = function () { co.mode = "asap"; keep(); paint(ops[0]); };
+    ops[1].onclick = function () { co.mode = "day"; keep(); paint(ops[1]); if (!co.day) try { di.focus(); } catch { /* old browser */ } };
+    pays[0].onclick = function () { co.pay = "cod"; keep(); paint(pays[0]); };
+    pays[1].onclick = function () { co.pay = "whish"; keep(); paint(pays[1]); };
+    q(".mm-x").onclick = q(".mm-bk").onclick = ov.onclick = function () { closeCheckout(); };
+    sh.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); closeCheckout(); } });
+    // The slide moves from the drawer into this sheet, just above "Back to your order".
+    sh.insertBefore(sw, srs);
+    reset();
+    document.body.appendChild(ov); document.body.appendChild(sh);
+    coSheet = sh; coOv = ov;
+    document.documentElement.style.overflow = "hidden";
+    requestAnimationFrame(function () { ov.classList.add("open"); });
+    var desk = matchMedia("(min-width:700px)").matches;
+    anim(sh, desk ? [{ opacity: 0, transform: "translateY(-46%) scale(.94)" }, { opacity: 1, transform: "translateY(-50%)" }] : [{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 460, easing: OUT });
+    var parts = sh.querySelectorAll(".mm-bd > *, .mm-sw");
+    for (var i = 0; i < parts.length; i++) anim(parts[i], [{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: 80 + i * 45, easing: OUT, fill: "backwards" });
+    setTimeout(function () { if (!ta.value) try { ta.focus({ preventScroll: true }); } catch { /* old browser */ } }, 480);
+  }
+  function closeCheckout(after) {
+    if (!coSheet) { if (after) after(); return; }
+    var sh = coSheet, ov = coOv;
+    coSheet = coOv = null; armed = false;
+    document.documentElement.style.overflow = "";
+    ov.classList.remove("open");
+    var desk = matchMedia("(min-width:700px)").matches;
+    var a = anim(sh, desk ? [{ opacity: 1, transform: "translateY(-50%)" }, { opacity: 0, transform: "translateY(-46%) scale(.96)" }] : [{ transform: "none" }, { transform: "translateY(100%)" }], { duration: 240, easing: "ease-in", fill: "forwards" });
+    var gone = function () { sh.remove(); ov.remove(); reset(); if (after) after(); };
+    if (a) a.onfinish = gone; else gone();
+  }
+  // Any tap on the shop's own WhatsApp link (a screen reader's, too) goes through delivery and payment first.
+  // This runs before My orders' own handler, so the order is saved only once the customer slides to send.
+  window.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a") : null;
+    if (!a || a !== wa || armed) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    openCheckout();
+  }, true);
 
   // ---- After the order goes to WhatsApp ----
   var lastRef = null, lastRefAt = 0;
@@ -441,6 +614,7 @@
 
   function celebrate(ref, url) {
     if (document.querySelector(".mm-ok")) return;
+    closeCheckout();
     var o = document.createElement("div");
     o.className = "mm-ok"; o.dir = rtl() ? "rtl" : "ltr"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
     o.innerHTML = "<div class='mm-cd'><svg class='mm-ck' viewBox='0 0 90 90'><circle cx='45' cy='45' r='40'/><path d='M27 46l12 12 24-26'/></svg><h3></h3><p class='mm-p'></p><span class='mm-ref'></span>" +
