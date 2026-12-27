@@ -346,8 +346,10 @@
     var url = withRef(a.href, ref);
     a.href = url; // the shop rebuilds the link on every change, so this only affects this tap
     post({ key: key(true), ref: ref, name: prof.name, phone: prof.phone, lang: ar() ? "ar" : "en", lines: lines });
+    // Lets the shop's motion (shop-motion.js) show the order number when it says the order is ready in WhatsApp.
+    try { document.dispatchEvent(new CustomEvent("medora:order-sent", { detail: { ref: ref, url: url, viaForm: !!openIt } })); } catch { /* old browser */ }
     if (openIt) { var w = window.open(url, a.target || "_blank"); if (!w) location.href = url; }
-    setTimeout(function () { toast(t("saved").replace("{ref}", ref)); }, 400);
+    if (!window.__medoraMotionOn) setTimeout(function () { toast(t("saved").replace("{ref}", ref)); }, 400);
   }
   var bypass = false;
   document.addEventListener("click", function (e) {
