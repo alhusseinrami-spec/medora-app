@@ -386,6 +386,8 @@
     pop(kn);
     if (navigator.vibrate) try { navigator.vibrate(18); } catch { /* not allowed */ }
     wa.click(); // the shop's own link: My orders saves it and WhatsApp opens, exactly as a tap did
+    // My orders asked for the customer's name and phone first (it stops the click there): the knob goes back.
+    if (document.getElementById("mo-ask")) setTimeout(function () { reset(true); }, 250);
   }
   kn.addEventListener("pointerdown", function (e) {
     if (sw.classList.contains("off") || sw.classList.contains("done")) return;
@@ -432,10 +434,7 @@
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest("a") : null;
     if (!a || a !== wa) return;
-    if (e.defaultPrevented) { // the shop asked for the customer's name and phone first
-      setTimeout(function () { reset(true); }, 250);
-      return;
-    }
+    if (e.defaultPrevented) return setTimeout(function () { reset(true); }, 250);
     if (!/\?text=/.test(wa.href)) return reset(true);
     celebrate(Date.now() - lastRefAt < 3000 ? lastRef : null, wa.href);
   });
